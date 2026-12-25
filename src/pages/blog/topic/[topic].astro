@@ -22,11 +22,11 @@ const all = await getPublishedPosts();
 const posts = all.filter((p) => p.data.topic === topic);
 ---
 
-<Base title={`${topic} · Blog`} description={`${topic} 토픽의 글 목록.`}>
+<Base title={`${topic} | 블로그`} description={`${topic} 분류의 글 목록.`}>
 	<header class="page-head">
-		<p class="eyebrow">Topic</p>
+		<p class="eyebrow">분류</p>
 		<h1>{topic}</h1>
-		<p>{posts.length}개 글 · <a href="/blog/">전체 보기</a></p>
+		<p>{posts.length}개 글, <a href="/blog/">전체 보기</a></p>
 	</header>
 	<div class="blog-layout">
 		<BlogSidebar posts={all} activeTopic={topic} />

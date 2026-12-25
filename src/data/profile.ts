@@ -9,7 +9,7 @@ const link = z.object({ label: z.string(), href: z.string() });
 
 const publication = z.object({
 	year: z.number(),
-	kind: z.enum(['Journal', 'Conference']),
+	kind: z.enum(['Journal', 'Conference', 'Thesis']),
 	title: z.string(),
 	titleEn: z.string().optional(),
 	authors: z.array(z.string()),
@@ -25,7 +25,6 @@ const profile = z.object({
 	facts: z.array(z.object({ label: z.string(), value: z.string() })),
 	publications: z.array(publication),
 	projectsIntro: z.string(),
-	projectsNote: z.string(),
 });
 
 // state: 완료(done), 진행 중(active), 멈춤(stopped). 상태 표시의 색을 정한다.
@@ -43,6 +42,8 @@ const project = z.object({
 	appliedTo: z.string().optional(),
 	// 관련 글의 주소 이름(src/content/blog/<이름>.md)
 	post: z.string().optional(),
+	// true면 처음 화면의 주요 프로젝트에 나온다.
+	featured: z.boolean().default(false),
 });
 
 export type Publication = z.infer<typeof publication>;
@@ -59,15 +60,22 @@ export const PROJECTS = z.array(project).parse(projectsJson);
 
 // 묶음은 이 순서로 보인다. 여기 없는 묶음은 맨 뒤에 붙는다. 묶음 안에서는 projects.json 순서를 따른다.
 const GROUP_ORDER = [
-	'구동·모션 제어',
-	'관제·편대',
-	'안전·신뢰성',
-	'센서·위치 추정',
-	'운용 도구',
-	'현장 장비 자동화',
-	'연구',
-	'강의',
+	'작업장치 제어',
+	'주행 제어',
+	'관제와 편대',
+	'안전과 센서',
+	'조작 화면과 현장 장비',
+	'연구와 강의',
 ];
+
+export const FEATURED = PROJECTS.filter((p) => p.featured);
+
+/** 이 글이 다루는 프로젝트. 글 머리에 상태와 기간을 보일 때 쓴다. */
+export function projectOfPost(postId: string): Project | undefined {
+	return PROJECTS.find((p) => p.post === postId);
+}
+
+export const PUB_KIND_LABEL = { Journal: '학술지', Conference: '학술대회', Thesis: '학위논문' } as const;
 
 export function projectGroups(): { title: string; items: Project[] }[] {
 	const titles = [...new Set([...GROUP_ORDER, ...PROJECTS.map((p) => p.group)])];

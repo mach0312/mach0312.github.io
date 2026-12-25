@@ -87,21 +87,21 @@ collections:
     description: Projects 페이지 항목. 같은 묶음 안에서는 이 목록 순서대로 보인다(끌어서 순서 변경).
     file: src/data/projects.json
     identifier_field: name
-    summary: '{{group}} · {{name}} ({{status}})'
+    summary: '{{group}}: {{name}} ({{status}})'
     create: true
     delete: true
     fields:
       - name: group
         label: 묶음
         widget: select
-        options: ['구동·모션 제어', '관제·편대', '안전·신뢰성', '센서·위치 추정', '운용 도구', '현장 장비 자동화', '연구', '강의']
+        options: ['작업장치 제어', '주행 제어', '관제와 편대', '안전과 센서', '조작 화면과 현장 장비', '연구와 강의']
       - { name: name, label: 이름, widget: string }
       - { name: period, label: 기간, widget: string, required: false, hint: '예) 2024.01 ~ 현재' }
       - { name: appliedTo, label: 적용처, widget: string, required: false, hint: '예) 피트인 2세대 AMR' }
       - name: status
         label: 상태 표시
         widget: string
-        hint: '이름 아래 작은 표시. 예) Merged, 현장 운용 중, 개발 중'
+        hint: '이름 아래 작은 표시. 예) 로봇 시험 중, 개발 중, 공개'
       - name: state
         label: 진행 단계
         widget: select
@@ -130,6 +130,12 @@ collections:
         widget: relation
         collection: blog
         required: false
+      - name: featured
+        label: 처음 화면에 보이기
+        widget: boolean
+        default: false
+        required: false
+        hint: 켜면 처음 화면의 주요 프로젝트에 나옵니다. 네 개 안팎을 권합니다.
 
   - name: pages
     label: 소개 페이지
@@ -154,7 +160,7 @@ collections:
             summary: '{{year}} {{title}}'
             fields:
               - { name: year, label: 연도, widget: number, value_type: int }
-              - { name: kind, label: 종류, widget: select, options: [Journal, Conference] }
+              - { name: kind, label: 종류, widget: select, options: [Journal, Conference, Thesis] }
               - { name: title, label: 제목, widget: string }
               - { name: titleEn, label: 영문 제목, widget: string, required: false }
               - { name: authors, label: 저자, widget: list }
@@ -169,4 +175,3 @@ collections:
                   - { name: label, label: 표시 이름, widget: string }
                   - { name: href, label: 주소, widget: string }
           - { name: projectsIntro, label: Projects 페이지 머리말, widget: text }
-          - { name: projectsNote, label: 첫 화면 프로젝트 소개 문장, widget: text }

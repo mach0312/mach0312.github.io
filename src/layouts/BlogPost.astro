@@ -1,6 +1,7 @@
 ---
 import 'katex/dist/katex.min.css';
 import type { MarkdownHeading } from 'astro';
+import { projectOfPost } from '../data/profile';
 import { formatDate, type Post, postUrl, readingMinutes, tagSlug, topicSlug } from '../utils/posts';
 import Base from './Base.astro';
 
@@ -16,6 +17,8 @@ const { post, headings, newer, older, series } = Astro.props;
 const { title, description, pubDate, updatedDate, topic, tags } = post.data;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const minutes = readingMinutes(post.body);
+// 프로젝트 글은 날짜 대신 아래 표에 작업 기간을 보인다.
+const project = projectOfPost(post.id);
 ---
 
 <Base title={title} description={description} type="article">
@@ -25,20 +28,54 @@ const minutes = readingMinutes(post.body);
 			<h1>{title}</h1>
 			<p class="post-lead">{description}</p>
 			<p class="post-meta">
-				<time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-				<span aria-hidden="true">·</span>
-				<span>{minutes} min read</span>
+				{!project && <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>}
 				{
 					updatedDate && (
 						<>
-							<span aria-hidden="true">·</span>
 							<span>
-								수정 <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+								글 수정 <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
 							</span>
 						</>
 					)
 				}
+				<span>읽는 시간 {minutes}분</span>
 			</p>
+			{
+				project && (
+					<dl class="post-project">
+						<div>
+							<dt>상태</dt>
+							<dd>
+								<span class="project-status" data-state={project.state}>
+									{project.status}
+								</span>
+							</dd>
+						</div>
+						{project.period && (
+							<div>
+								<dt>기간</dt>
+								<dd>{project.period}</dd>
+							</div>
+						)}
+						{project.appliedTo && (
+							<div>
+								<dt>적용</dt>
+								<dd>{project.appliedTo}</dd>
+							</div>
+						)}
+						{project.links.length > 0 && (
+							<div>
+								<dt>링크</dt>
+								<dd class="project-links">
+									{project.links.map((l) => (
+										<a href={l.href}>{l.label} ↗</a>
+									))}
+								</dd>
+							</div>
+						)}
+					</dl>
+				)
+			}
 			{
 				tags.length > 0 && (
 					<ul class="post-tags">
@@ -56,7 +93,7 @@ const minutes = readingMinutes(post.body);
 			{
 				toc.length > 0 && (
 					<nav class="toc" aria-label="목차">
-						<p class="toc-label">Contents</p>
+						<p class="toc-label">목차</p>
 						<ol>
 							{toc.map((h) => (
 								<li class={`d${h.depth}`}>
@@ -71,7 +108,7 @@ const minutes = readingMinutes(post.body);
 				{
 					series.length > 1 && (
 						<aside class="series-box" aria-label="연재 목록">
-							<p class="series-label">Series · {post.data.series}</p>
+							<p class="series-label">이어지는 글: {post.data.series}</p>
 							<ol>
 								{series.map((p) =>
 									p.id === post.id ? (

@@ -19,11 +19,11 @@ const all = await getPublishedPosts();
 const posts = all.filter((p) => p.data.tags.includes(tag));
 ---
 
-<Base title={`#${tag} · Blog`} description={`#${tag} 태그가 붙은 글 목록.`}>
+<Base title={`#${tag} | 블로그`} description={`#${tag} 태그가 붙은 글 목록.`}>
 	<header class="page-head">
-		<p class="eyebrow">Tag</p>
+		<p class="eyebrow">태그</p>
 		<h1>#{tag}</h1>
-		<p>{posts.length}개 글 · <a href="/blog/">전체 보기</a></p>
+		<p>{posts.length}개 글, <a href="/blog/">전체 보기</a></p>
 	</header>
 	<div class="blog-layout">
 		<BlogSidebar posts={all} activeTag={tag} />
