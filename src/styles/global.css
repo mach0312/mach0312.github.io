@@ -152,7 +152,7 @@ p {
 	top: 12px;
 }
 
-/* 작은 라벨: 고정폭 대문자 */
+/* 작은 라벨 */
 
 .eyebrow,
 .section-label,
@@ -161,10 +161,8 @@ p {
 .series-label,
 .topic-label,
 .pub-kind {
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
 }
 
 .eyebrow {
@@ -555,6 +553,10 @@ p {
 	margin: 0;
 }
 
+.intro .eyebrow {
+	margin-bottom: 14px;
+}
+
 .facts {
 	margin: 0;
 	border-top: 1px solid var(--line-strong);
@@ -590,9 +592,10 @@ p {
 	text-underline-offset: 3px;
 }
 
-.facts .sep {
-	margin: 0 6px;
-	color: var(--faint);
+.facts .contact {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 16px;
 }
 
 .home-section {
@@ -617,9 +620,18 @@ p {
 	padding-top: 0;
 }
 
-.section-note {
-	max-width: 40em;
+.featured-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 36px 40px;
 	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.featured-list p {
+	margin: 0;
+	font-size: 15px;
 }
 
 .more-link {
@@ -907,11 +919,33 @@ p {
 .post-meta {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
+	gap: 4px 18px;
 	margin: 0;
 	color: var(--muted);
 	font-size: 14px;
 	font-variant-numeric: tabular-nums;
+}
+
+.post-project {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 36px;
+	margin: 24px 0 0;
+	padding: 16px 0;
+	border-top: 1px solid var(--line);
+	border-bottom: 1px solid var(--line);
+	font-size: 14.5px;
+}
+
+.post-project dt {
+	margin-bottom: 2px;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.post-project dd {
+	margin: 0;
+	color: var(--ink);
 }
 
 .post-tags {
@@ -1315,6 +1349,11 @@ p {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 20px;
 		padding: 40px 0;
+	}
+
+	.featured-list {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 28px;
 	}
 
 	.project-group {

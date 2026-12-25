@@ -42,7 +42,7 @@ draft: true            # 선택. true면 배포 사이트에서 빠진다
 
 - 이름, 소개 문구, 연락처, 메뉴: `src/consts.ts`
 - 소개 문구, 논문: `src/data/profile.json` (형식 검사는 `src/data/profile.ts`)
-- 프로젝트 목록: `src/data/projects.json`
+- 프로젝트 목록: `src/data/projects.json` (`featured: true`면 처음 화면에도 나온다. 글 머리의 상태와 기간도 여기서 가져온다)
 - 색과 글꼴: `src/styles/global.css` 맨 위 변수
 
 ## 로컬에서 보기

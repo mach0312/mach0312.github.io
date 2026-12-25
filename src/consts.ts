@@ -3,7 +3,7 @@
 export const SITE_TITLE = '손재락';
 export const SITE_TITLE_EN = 'Jaerak Son';
 export const SITE_DESCRIPTION =
-	'이동로봇의 모션 플래닝과 제어를 다루는 로보틱스 엔지니어 손재락의 블로그와 작업 기록.';
+	'이동로봇의 제어와 자율주행 소프트웨어를 개발하는 로봇 엔지니어 손재락의 블로그와 프로젝트.';
 
 export const AUTHOR = {
 	name: '손재락',
@@ -14,9 +14,9 @@ export const AUTHOR = {
 };
 
 export const NAV = [
-	{ href: '/', label: 'About' },
-	{ href: '/blog/', label: 'Blog' },
-	{ href: '/projects/', label: 'Projects' },
+	{ href: '/', label: '소개' },
+	{ href: '/blog/', label: '블로그' },
+	{ href: '/projects/', label: '프로젝트' },
 ];
 
 // 블로그 토픽. 글 frontmatter의 topic 값은 이 중 하나여야 한다.

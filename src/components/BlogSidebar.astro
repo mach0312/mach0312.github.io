@@ -24,11 +24,11 @@ const isAll = !activeTopic && !activeTag;
 
 <aside class="blog-sidebar" aria-label="글 분류">
 	<div class="facet">
-		<h2 class="facet-label">Topic</h2>
+		<h2 class="facet-label">분류</h2>
 		<ul class="facet-list">
 			<li>
 				<a href="/blog/" aria-current={isAll ? 'page' : undefined}>
-					<span>All</span><span class="count">{posts.length}</span>
+					<span>전체</span><span class="count">{posts.length}</span>
 				</a>
 			</li>
 			{
@@ -46,7 +46,7 @@ const isAll = !activeTopic && !activeTag;
 	{
 		tagCounts.length > 0 && (
 			<div class="facet">
-				<h2 class="facet-label">Tag</h2>
+				<h2 class="facet-label">태그</h2>
 				<ul class="tag-cloud">
 					{tagCounts.map(([tag, n]) => (
 						<li>

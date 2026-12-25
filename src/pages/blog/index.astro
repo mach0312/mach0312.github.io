@@ -7,10 +7,10 @@ import { getPublishedPosts } from '../../utils/posts';
 const posts = await getPublishedPosts();
 ---
 
-<Base title="Blog" description="연구하고 만들면서 배운 것을 적는 손재락의 블로그.">
+<Base title="블로그" description="로봇을 개발하고 연구하면서 만든 것과 배운 것을 적는 손재락의 블로그.">
 	<header class="page-head">
-		<h1>Blog</h1>
-		<p>연구하고 만들면서 배운 것을 적습니다.</p>
+		<h1>블로그</h1>
+		<p>로봇을 개발하고 연구하면서 만든 것과 배운 것을 적습니다. 프로젝트 글의 날짜는 작업을 시작한 날입니다.</p>
 	</header>
 	<div class="blog-layout">
 		<BlogSidebar posts={posts} />

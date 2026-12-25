@@ -1,11 +1,13 @@
 ---
 import PostRow from '../components/PostRow.astro';
 import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE, SITE_TITLE_EN } from '../consts';
-import { FACTS, PROFILE, PUBLICATIONS, SELF_NAMES } from '../data/profile';
+import { FACTS, FEATURED, PROFILE, PUB_KIND_LABEL, PUBLICATIONS, SELF_NAMES } from '../data/profile';
 import Base from '../layouts/Base.astro';
-import { getPublishedPosts } from '../utils/posts';
+import { getPublishedPosts, postUrl } from '../utils/posts';
 
-const recent = (await getPublishedPosts()).slice(0, 3);
+const posts = await getPublishedPosts();
+const recent = posts.slice(0, 3);
+const postById = new Map(posts.map((p) => [p.id, p]));
 ---
 
 <Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -30,19 +32,44 @@ const recent = (await getPublishedPosts()).slice(0, 3);
 			}
 			<div>
 				<dt>연락</dt>
-				<dd>
+				<dd class="contact">
 					<a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>
-					<span class="sep" aria-hidden="true">·</span>
 					<a href={AUTHOR.github}>GitHub</a>
-					<span class="sep" aria-hidden="true">·</span>
 					<a href={AUTHOR.orcid}>ORCID</a>
 				</dd>
 			</div>
 		</dl>
 	</section>
 
+	<section class="home-section" aria-labelledby="work">
+		<h2 class="section-label" id="work">주요 프로젝트</h2>
+		<div>
+			<ul class="featured-list">
+				{
+					FEATURED.map((p) => {
+						const post = p.post ? postById.get(p.post) : undefined;
+						const href = post ? postUrl(post) : p.links[0]?.href;
+						return (
+							<li>
+								<h3 class="project-name">{href ? <a href={href}>{p.name}</a> : p.name}</h3>
+								<div class="project-sub">
+									<span class="project-status" data-state={p.state}>
+										{p.status}
+									</span>
+									{p.period && <span class="project-period">{p.period}</span>}
+								</div>
+								<p>{p.desc}</p>
+							</li>
+						);
+					})
+				}
+			</ul>
+			<a class="more-link" href="/projects/">프로젝트 전체 보기 →</a>
+		</div>
+	</section>
+
 	<section class="home-section" aria-labelledby="pubs">
-		<h2 class="section-label" id="pubs">Publications</h2>
+		<h2 class="section-label" id="pubs">논문</h2>
 		<ol class="pub-list">
 			{
 				PUBLICATIONS.map((p) => (
@@ -60,7 +87,7 @@ const recent = (await getPublishedPosts()).slice(0, 3);
 								))}
 							</p>
 							<p class="pub-venue">
-								<span class="pub-kind">{p.kind}</span>
+								<span class="pub-kind">{PUB_KIND_LABEL[p.kind]}</span>
 								<span>{p.venue}</span>
 								{p.status && <span class="pub-status">{p.status}</span>}
 								{p.links.map((l) => (
@@ -77,20 +104,12 @@ const recent = (await getPublishedPosts()).slice(0, 3);
 	</section>
 
 	<section class="home-section" aria-labelledby="recent">
-		<h2 class="section-label" id="recent">Recent posts</h2>
+		<h2 class="section-label" id="recent">최근 글</h2>
 		<div>
 			<ol class="post-list">
 				{recent.map((post) => <PostRow post={post} withYear />)}
 			</ol>
 			<a class="more-link" href="/blog/">전체 글 보기 →</a>
-		</div>
-	</section>
-
-	<section class="home-section" aria-labelledby="work">
-		<h2 class="section-label" id="work">Projects</h2>
-		<div>
-			<p class="section-note">{PROFILE.projectsNote}</p>
-			<a class="more-link" href="/projects/">프로젝트 보기 →</a>
 		</div>
 	</section>
 </Base>

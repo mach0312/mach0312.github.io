@@ -1,41 +1,30 @@
 [
   {
-    "group": "구동·모션 제어",
-    "name": "Double Steering Drive 제어기",
-    "period": "2025.06 ~ 2026.05",
-    "status": "2세대 AMR 적용, 현장 검증 중",
-    "state": "active",
-    "appliedTo": "피트인 2세대 AMR, 정밀 도킹 연구",
-    "desc": "앞뒤 독립 조향 구동 로봇의 ros2_control 제어기. 최단 조향, 조향 변화율 제한, 조향 추종에 따른 바퀴 감속과 카트 견인 모드를 더해 2세대 AMR의 주행 제어기로 쓰고 있다. 공개 저장소는 초기본이다.",
-    "stack": [
-      "C++",
-      "ROS 2",
-      "ros2_control"
-    ],
-    "links": [
-      {
-        "label": "제어기 공개본",
-        "href": "https://github.com/mach0312/double_steering_drive_controller"
-      },
-      {
-        "label": "모델",
-        "href": "https://github.com/mach0312/dsd_bot_description"
-      },
-      {
-        "label": "데모",
-        "href": "https://github.com/mach0312/dsd_control_demo"
-      }
-    ],
-    "post": "double-steering-drive-controller"
-  },
-  {
-    "group": "구동·모션 제어",
-    "name": "CANopen 드라이버 설정과 모터 제어",
-    "period": "2025.09 ~ 현재",
-    "status": "기능 반영, 일부 실기 확인 전",
+    "group": "작업장치 제어",
+    "name": "작업장치 연결 동작과 충돌 감지",
+    "period": "2026.12 ~ 현재",
+    "status": "로봇 시험 중",
     "state": "active",
     "appliedTo": "피트인 2세대 AMR",
-    "desc": "주행 드라이브를 ros2_canopen으로 ros2_control에 연결하고, 상판·포크 다축 서보 노드에 호밍, 조그, 재부팅 감지와 이동 중 명령 감시를 개발했다.",
+    "desc": "리프트, 12축 작업장치, 포크를 한 작업으로 묶어 움직이는 실행기와 웹 편집기를 만들었습니다. 직접 티칭과 토크 기반 충돌 감지도 넣었습니다.",
+    "stack": [
+      "ROS 2",
+      "Python",
+      "CANopen",
+      "Vue 3"
+    ],
+    "links": [],
+    "post": "topplate-motion-control",
+    "featured": true
+  },
+  {
+    "group": "작업장치 제어",
+    "name": "CANopen 모터 제어",
+    "period": "2025.09 ~ 현재",
+    "status": "로봇 시험 중",
+    "state": "active",
+    "appliedTo": "피트인 2세대 AMR",
+    "desc": "주행 드라이브를 ros2_control에 연결하고, 작업장치와 포크 서보의 호밍, 조그, 동작 범위 제한, 재부팅 감지를 개발했습니다.",
     "stack": [
       "CANopen",
       "CiA 402",
@@ -43,17 +32,42 @@
       "Python"
     ],
     "links": [],
-    "privateNote": "회사 비공개 저장소",
     "post": "canopen-motor-control"
   },
   {
-    "group": "구동·모션 제어",
-    "name": "PGV 기반 정밀 정렬 제어",
-    "period": "2025.11 ~ 현재",
-    "status": "2세대 AMR 적용, 협조 정렬은 실기 전",
+    "group": "주행 제어",
+    "name": "이중 조향 주행 제어기",
+    "period": "2025.06 ~ 현재",
+    "status": "로봇 시험 중",
     "state": "active",
     "appliedTo": "피트인 2세대 AMR, 정밀 도킹 연구",
-    "desc": "바닥 코드 위치 피드백으로 라인 추종과 목표 자세 이동, 거친 접근에서 미세 정렬로의 단계 전환을 구성했다. 개인 공개본에서 시작해 회사 제어기와 정밀 도킹 연구로 이어졌다.",
+    "desc": "앞뒤 바퀴가 각각 조향하고 구동하는 로봇의 ros2_control 제어기입니다. 조향 추종에 맞춘 감속, 카트 견인, IMU 방향 유지를 지원합니다.",
+    "stack": [
+      "C++",
+      "ROS 2",
+      "ros2_control"
+    ],
+    "links": [
+      {
+        "label": "로봇 모델",
+        "href": "https://github.com/mach0312/dsd_bot_description"
+      },
+      {
+        "label": "데모",
+        "href": "https://github.com/mach0312/dsd_control_demo"
+      }
+    ],
+    "post": "double-steering-drive-controller",
+    "featured": true
+  },
+  {
+    "group": "주행 제어",
+    "name": "PGV 정밀 정렬 제어",
+    "period": "2025.11 ~ 현재",
+    "status": "로봇 시험 중",
+    "state": "active",
+    "appliedTo": "피트인 2세대 AMR, 정밀 도킹 연구",
+    "desc": "바닥 코드를 읽는 센서로 로봇을 라인에 맞추고 목표 자세까지 움직입니다. 정밀 도킹 연구의 출발점이 됐습니다.",
     "stack": [
       "ROS 2",
       "Python",
@@ -61,37 +75,36 @@
     ],
     "links": [
       {
-        "label": "공개본",
+        "label": "초기 공개본",
         "href": "https://github.com/mach0312/pgv_tracing_mode"
       }
     ],
     "post": "pgv-tracing-mode"
   },
   {
-    "group": "구동·모션 제어",
-    "name": "Nav2 전방향 경로 추종 제어기와 주행 관리",
-    "period": "2025.12 ~ 2026.08",
-    "status": "코너 실행 실기 검증 대기",
+    "group": "주행 제어",
+    "name": "Nav2 경로 추종 제어기",
+    "period": "2025.12 ~ 현재",
+    "status": "로봇 시험 중",
     "state": "active",
     "appliedTo": "피트인 2세대 AMR",
-    "desc": "전방향 로봇용 nav2_core 컨트롤러 플러그인과 독립 노드, 코너 인지 실행과 재출발 가속 제한, 헤드리스 수렴 평가 도구를 만들었다. 로봇 명령을 Nav2 액션으로 바꾸는 비동기 주행 관리 노드도 개발했다.",
+    "desc": "전방향 로봇용 Nav2 컨트롤러 플러그인과, 로봇의 주행 명령을 Nav2 액션으로 바꾸는 주행 관리 노드입니다.",
     "stack": [
       "C++",
       "Python",
       "Nav2"
     ],
     "links": [],
-    "privateNote": "회사 비공개 저장소",
     "post": "nav2-omni-path-controller"
   },
   {
-    "group": "구동·모션 제어",
-    "name": "Nav2 collision monitor",
+    "group": "주행 제어",
+    "name": "Nav2 Collision Monitor 수정",
     "period": "2026.02",
-    "status": "Merged",
+    "status": "Nav2에 머지",
     "state": "done",
-    "appliedTo": "ROS 2 Nav2 upstream",
-    "desc": "전방향 로봇의 측면 이동을 올바르게 판정하도록 Nav2 Collision Monitor의 코드와 문서를 수정했다. 리뷰를 거쳐 upstream과 Jazzy 릴리스에 반영되었다.",
+    "appliedTo": "Nav2 오픈소스",
+    "desc": "전방향 로봇이 옆으로 움직일 때 감시 영역을 잘못 고르던 문제를 고쳤습니다. 코드와 문서 PR이 Nav2에 머지됐고 Jazzy 릴리스에 들어갔습니다.",
     "stack": [
       "C++",
       "ROS 2",
@@ -99,24 +112,25 @@
     ],
     "links": [
       {
-        "label": "PR #5954",
+        "label": "코드 PR",
         "href": "https://github.com/ros-navigation/navigation2/pull/5954"
       },
       {
-        "label": "Docs #871",
+        "label": "문서 PR",
         "href": "https://github.com/ros-navigation/docs.nav2.org/pull/871"
       }
     ],
-    "post": "nav2-collision-monitor-holonomic"
+    "post": "nav2-collision-monitor-holonomic",
+    "featured": true
   },
   {
-    "group": "관제·편대",
-    "name": "VDA5050 v3 기반 관제 연동",
+    "group": "관제와 편대",
+    "name": "VDA5050 관제 연동",
     "period": "2024.06 ~ 현재",
-    "status": "커넥터 동작, 상호운용 검증 전",
+    "status": "개발 중",
     "state": "active",
-    "appliedTo": "피트인 1세대 AGV, 2세대 AMR, 인천 관제 데모",
-    "desc": "1세대의 rosbridge 자체 토픽 연동에서 출발해, VDA5050 v3와 MQTT 기반으로 로봇 쪽 커넥터와 관제 데모 서버, 편대 시뮬레이터를 개발했다. 관제 명령도 로봇의 인터록을 거치게 했다.",
+    "appliedTo": "피트인 1세대 AGV, 2세대 AMR, 인천 스테이션",
+    "desc": "로봇과 관제를 VDA5050 v3와 MQTT로 연결하는 로봇 쪽 커넥터, 관제 데모 서버, 편대 시뮬레이터를 개발했습니다.",
     "stack": [
       "VDA5050",
       "MQTT",
@@ -124,68 +138,62 @@
       "TypeScript"
     ],
     "links": [],
-    "privateNote": "회사 비공개 저장소",
     "post": "vda5050-v3-integration"
   },
   {
-    "group": "관제·편대",
-    "name": "다중 AMR 교통 관제",
+    "group": "관제와 편대",
+    "name": "여러 AMR의 교통 관제",
     "period": "2026.08 ~ 현재",
-    "status": "일부 교착 남음, 운영 대조 전",
+    "status": "개발 중",
     "state": "active",
-    "appliedTo": "인천 스테이션 관제 데모",
-    "desc": "경로 탐색과 주행 허가를 나눈 교통 관제 계층. 차체 공간 기반 예약, 정차 제한, 교착 탐지와 양보, 주행 중 재계획을 구현했다.",
+    "appliedTo": "인천 스테이션",
+    "desc": "좁은 통로를 같이 쓰는 로봇들의 주행 구간을 예약하고 허가합니다. 시뮬레이션 80회 중 12회 나오던 교착을 2회로 줄였습니다.",
     "stack": [
       "TypeScript",
-      "VDA5050",
-      "Multi-robot"
+      "VDA5050"
     ],
     "links": [],
-    "privateNote": "회사 비공개 저장소",
     "post": "multi-amr-traffic-control"
   },
   {
-    "group": "관제·편대",
-    "name": "배터리 교체 공정·충전 시뮬레이션",
+    "group": "관제와 편대",
+    "name": "배터리 교체 스테이션 시뮬레이터",
     "period": "2026.08 ~ 현재",
-    "status": "모델·정책 검토 중",
+    "status": "개발 중",
     "state": "active",
-    "appliedTo": "인천 배터리 교체 스테이션",
-    "desc": "차량 진입, 배터리 탈착·장착, 랙 입출고와 충전을 한 모델에서 진행해 운영 정책을 비교한다. 가정 레지스트리와 재현 가능한 실험 화면을 갖췄으며 실제 운영과의 대조는 남아 있다.",
+    "appliedTo": "인천 스테이션",
+    "desc": "차량 진입부터 배터리 탈착, 랙 입출고, 충전까지 함께 돌려 로봇 대수와 운영 방식을 비교합니다.",
     "stack": [
       "TypeScript",
-      "Simulation",
       "Gazebo"
     ],
     "links": [],
-    "privateNote": "회사 비공개 저장소",
     "post": "battery-swap-simulation"
   },
   {
-    "group": "안전·신뢰성",
+    "group": "안전과 센서",
     "name": "안전 인터록과 상태 감시",
     "period": "2025.08 ~ 현재",
-    "status": "자동 검증 완료, 현장 검증 전",
+    "status": "로봇 시험 중",
     "state": "active",
     "appliedTo": "피트인 2세대 AMR",
-    "desc": "명령 처리기와 계통별 인터록, 시각 기반 생존 감시, 제어 프로그램과 따로 도는 감시 노드, 안전 래치를 설계했다. 물리 비상정지는 PLC 안전 회로가 맡도록 역할을 나눴다.",
+    "desc": "명령마다 필요한 장치 상태를 검사하고, 멈춘 프로그램과 끊긴 안전 신호를 찾아 로봇을 세웁니다.",
     "stack": [
       "Python",
       "ROS 2",
       "PLC"
     ],
     "links": [],
-    "privateNote": "회사 비공개 저장소",
     "post": "amr-safety-interlock"
   },
   {
-    "group": "센서·위치 추정",
-    "name": "센서 통합과 위치 추정 구성",
+    "group": "안전과 센서",
+    "name": "센서 통합과 위치 추정",
     "period": "2026.01 ~ 현재",
-    "status": "수신 확인, 정확도 검증 전",
+    "status": "로봇 시험 중",
     "state": "active",
-    "appliedTo": "피트인 2세대 AMR",
-    "desc": "듀얼 LiDAR RTAB-Map 위치 추정, LiDAR 시각 동기 서비스, 두 IMU를 차체 중심으로 합성하는 노드와 배터리 BMS 수신 노드를 구성했다.",
+    "appliedTo": "피트인 2세대 AMR, 1세대 AGV",
+    "desc": "LiDAR 두 대로 위치 추정을 구성하고 IMU와 배터리를 연결했습니다. 1세대 AGV에는 전방 거리센서를 달아 운행 기록을 모으고 있습니다.",
     "stack": [
       "ROS 2",
       "RTAB-Map",
@@ -193,17 +201,16 @@
       "IMU"
     ],
     "links": [],
-    "privateNote": "회사 비공개 저장소",
     "post": "amr-sensor-localization"
   },
   {
-    "group": "운용 도구",
-    "name": "로봇 조작·모니터링 화면",
+    "group": "조작 화면과 현장 장비",
+    "name": "로봇 조작 화면",
     "period": "2024.02 ~ 현재",
-    "status": "2세대 화면 개발 중",
+    "status": "개발 중",
     "state": "active",
     "appliedTo": "피트인 1세대 AGV, 2세대 AMR",
-    "desc": "1세대의 게임패드 조작과 Vue·rosbridge 웹 화면, 2세대의 three.js 3D 상태 화면과 조작 연습 데스크톱 앱, 전방향 조이스틱 조작 노드를 개발했다.",
+    "desc": "1세대 AGV의 웹 화면과 게임패드 조작, 2세대 AMR의 3D 상태 화면과 조작 연습 앱을 개발했습니다.",
     "stack": [
       "Vue 3",
       "three.js",
@@ -211,35 +218,54 @@
       "ROS 2"
     ],
     "links": [],
-    "privateNote": "회사 비공개 저장소",
     "post": "robot-operation-hmi"
   },
   {
-    "group": "현장 장비 자동화",
+    "group": "조작 화면과 현장 장비",
     "name": "타이어 탈착기 보조 제어",
     "period": "2026.06 ~ 현재",
-    "status": "하드웨어 통합 중",
+    "status": "현장 시험 중",
     "state": "active",
     "appliedTo": "피트인 타이어 탈착 장비",
-    "desc": "위치 명령이 없는 장비에 시리얼 위치 피드백과 릴레이 구동을 붙여 프리셋 이동을 만들고, 불명 상태 구동 차단과 TPMS 확인 흐름을 구현했다.",
+    "desc": "위치 지정 기능이 없는 장비에 라즈베리파이와 릴레이를 붙여, 저장한 위치로 팔을 옮기고 공기압 센서까지 확인하게 했습니다.",
     "stack": [
       "Raspberry Pi",
       "Python",
       "TPMS"
     ],
     "links": [],
-    "privateNote": "회사 비공개 저장소",
     "post": "tire-changer-automation"
   },
   {
-    "group": "연구",
+    "group": "연구와 강의",
+    "name": "이중 조향 로봇의 정밀 도킹 제어",
+    "period": "2026.06 ~ 2026.10",
+    "status": "학술지 게재",
+    "state": "done",
+    "desc": "학습한 속도 보상과 조향률 제약을 결합한 도킹 제어기입니다. 로봇으로 240회 시험해 모두 3 mm 안에 들어왔고, 도달 시간 중앙값을 11.69초에서 9.69초로 줄였습니다.",
+    "stack": [
+      "Python",
+      "ROS 2",
+      "QP"
+    ],
+    "links": [
+      {
+        "label": "논문",
+        "href": "https://doi.org/10.5302/J.ICROS.2026.26.0268"
+      }
+    ],
+    "post": "precision-docking-control",
+    "featured": true
+  },
+  {
+    "group": "연구와 강의",
     "name": "omni-docking-bench",
     "period": "2026.04",
-    "status": "v0.1.0 공개",
+    "status": "공개",
     "state": "done",
-    "desc": "기구학 기반 도킹 제어기와 Nav2 비교군을 같은 조건에서 평가하도록 로봇 모델, 실험 실행과 분석 도구를 묶은 논문 재현 패키지.",
+    "desc": "도킹 제어기와 Nav2의 MPPI, DWB를 같은 조건에서 비교하는 학술대회 논문의 재현 패키지입니다.",
     "stack": [
-      "ROS 2 Jazzy",
+      "ROS 2",
       "Python",
       "Docker"
     ],
@@ -252,35 +278,14 @@
     "post": "omni-docking-bench"
   },
   {
-    "group": "연구",
-    "name": "payload_mass_estimator",
-    "period": "2026.06 (초기 구현)",
-    "status": "초기 구현·빌드 미완",
-    "state": "stopped",
-    "desc": "구동력과 가속도로 질량과 힘 편향을 추정하는 ROS 2 모듈을 설계했다. 초기 구현 단계로 빌드 정리와 실차 검증이 남아 있다.",
-    "stack": [
-      "ROS 2",
-      "C++",
-      "RLS"
-    ],
-    "links": [
-      {
-        "label": "GitHub",
-        "href": "https://github.com/mach0312/payload_mass_estimator"
-      }
-    ],
-    "post": "payload-mass-estimator"
-  },
-  {
-    "group": "강의",
-    "name": "Sampling-Based-Planning_Tutorial",
+    "group": "연구와 강의",
+    "name": "샘플링 기반 경로 계획 강의",
     "period": "2025.11",
-    "status": "강의 영상 11편",
+    "status": "공개",
     "state": "done",
-    "desc": "PRM과 RRT 계열 알고리즘을 노트, Python 예제와 영상 11편으로 정리한 강의 자료. 알고리즘의 개념과 코드 흐름을 연결해 설명했다.",
+    "desc": "PRM과 RRT 계열 알고리즘을 노트, Python 예제, 영상 11편으로 정리했습니다.",
     "stack": [
-      "Python",
-      "Planning"
+      "Python"
     ],
     "links": [
       {
@@ -293,5 +298,24 @@
       }
     ],
     "post": "sampling-based-planning-lecture"
+  },
+  {
+    "group": "연구와 강의",
+    "name": "payload_mass_estimator",
+    "period": "2026.06",
+    "status": "초기 구현에서 멈춤",
+    "state": "stopped",
+    "desc": "구동력과 가속도로 로봇이 실은 짐의 무게를 추정하는 ROS 2 패키지입니다. 빌드 정리와 로봇 시험을 하지 못했습니다.",
+    "stack": [
+      "C++",
+      "ROS 2"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/mach0312/payload_mass_estimator"
+      }
+    ],
+    "post": "payload-mass-estimator"
   }
 ]
